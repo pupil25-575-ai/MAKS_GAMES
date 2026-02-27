@@ -1,0 +1,217 @@
+﻿<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MAKS GAMES | Мої ігри</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #0f0c29 0%, #302b63 50%, #24243e 100%);
+            min-height: 100vh;
+            color: white;
+        }
+
+        .stars {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            background: radial-gradient(2px 2px at 20px 30px, #fff, rgba(0,0,0,0)),
+                        radial-gradient(2px 2px at 40px 70px, #fff, rgba(0,0,0,0)),
+                        radial-gradient(2px 2px at 80px 120px, #fff, rgba(0,0,0,0));
+            background-size: 200px 200px;
+            animation: stars 200s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes stars {
+            from { transform: translateY(0); }
+            to { transform: translateY(-1000px); }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 40px 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        h1 {
+            font-size: 4em;
+            background: linear-gradient(45deg, #ffd700, #ff6b6b);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 30px rgba(255,215,0,0.3);
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 1.3em;
+            color: rgba(255,255,255,0.8);
+        }
+
+        .games-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .game-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border-radius: 30px;
+            padding: 30px;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.4s ease;
+            cursor: pointer;
+            text-decoration: none;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.7s;
+        }
+
+        .game-card:hover::before {
+            left: 100%;
+        }
+
+        .game-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            border-color: rgba(255, 215, 0, 0.6);
+            box-shadow: 0 30px 50px rgba(0,0,0,0.5);
+        }
+
+        .game-icon {
+            width: 80px;
+            height: 80px;
+            background: rgba(255,215,0,0.2);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            font-size: 3em;
+            border: 2px solid rgba(255,215,0,0.5);
+        }
+
+        h2 {
+            font-size: 2em;
+            margin-bottom: 15px;
+            color: #ffd700;
+        }
+
+        .description {
+            color: rgba(255,255,255,0.9);
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .play-button {
+            background: linear-gradient(45deg, #ffd700, #ff6b6b);
+            border: none;
+            padding: 12px 25px;
+            border-radius: 50px;
+            color: #1a1a2e;
+            font-weight: bold;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: transform 0.3s;
+            text-align: center;
+            text-decoration: none;
+            display: inline-block;
+            width: fit-content;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 80px;
+            padding: 20px;
+            color: rgba(255,255,255,0.6);
+        }
+
+        .game-card:nth-child(1) .game-icon { background: rgba(255, 0, 0, 0.2); border-color: #ff4444; }
+        .game-card:nth-child(2) .game-icon { background: rgba(0, 255, 0, 0.2); border-color: #44ff44; }
+        .game-card:nth-child(3) .game-icon { background: rgba(0, 0, 255, 0.2); border-color: #4444ff; }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    
+    <div class="container">
+        <header>
+            <h1>🎮 MAKS GAMES</h1>
+            <div class="subtitle">Всі мої ігри в одному місці</div>
+        </header>
+
+        <div class="games-grid">
+            <!-- MAKS SHOOTER -->
+            <a href="https://codepen.io/cmpytixd-the-solid/pen/NPrwxzm" target="_blank" class="game-card">
+                <div class="game-icon">🔫</div>
+                <h2>MAKS SHOOTER</h2>
+                <div class="description">
+                    Проста екшн-гра-стрілялка. Перевір свою реакцію та влучність!
+                </div>
+                <span class="play-button">▶ Грати</span>
+            </a>
+
+            <!-- ПІАНІНО -->
+            <a href="https://codepen.io/cmpytixd-the-solid/pen/OPXzbQe" target="_blank" class="game-card">
+                <div class="game-icon">🎹</div>
+                <h2>Віртуальне піаніно</h2>
+                <div class="description">
+                    Музичний інструмент прямо в браузері. Грай на клавішах або мишкою. Створюй власні мелодії!
+                </div>
+                <span class="play-button">▶ Грати</span>
+            </a>
+
+            <!-- ЕЛЕКТРОННИЙ ЩОДЕННИК -->
+            <a href="https://codepen.io/cmpytixd-the-solid/pen/wBWVbGM" target="_blank" class="game-card">
+                <div class="game-icon">📔</div>
+                <h2>Електронний щоденник</h2>
+                <div class="description">
+                    Зручний онлайн-щоденник для нотаток. Записуй свої думки, справи та ідеї в стильному інтерфейсі.
+                </div>
+                <span class="play-button">▶ Відкрити</span>
+            </a>
+        </div>
+
+        <footer>
+            <p>⚡ Усі ігри працюють прямо в браузері ⚡</p>
+            <p style="font-size: 0.8em; margin-top: 10px;">Натискай на картку, щоб почати гру!</p>
+        </footer>
+    </div>
+</body>
+</html>
